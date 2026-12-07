@@ -240,29 +240,31 @@ button.sm{min-height:36px;padding:4px 10px;font-size:14px}
   <!-- LOGIN -->
   <section id="v-login" hidden>
     <div class="login">
-      <div class="l-top"><img src="kn109.jpg" alt="โลโก้ KN ๑๐๙"><h2>เข้าสู่ระบบ</h2><p>KN ๑๐๙ Ticket · สภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</p></div>
-      <div class="ltabs"><a href="#login" id="lt1">นักเรียน</a><a href="#login-staff" id="lt2">สภานักเรียน</a></div>
-      <div class="lbody" id="lStu">
+      <div class="l-top"><img src="kn109.jpg" alt="โลโก้ KN ๑๐๙"><h2 id="lTitle">เข้าสู่ระบบ</h2><p>KN ๑๐๙ Ticket · สภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</p></div>
+      <div class="ltabs"><a href="#login" id="lt1">เข้าสู่ระบบ</a><a href="#login-signup" id="lt2">สมัครสมาชิก</a></div>
+      <div class="lbody" id="lIn">
         <form id="loginForm" novalidate>
-          <label>ชื่อ–นามสกุล<input id="lName" autocomplete="name" placeholder="เช่น ด.ญ. ใจดี มีสุข"></label>
-          <div class="row">
-            <label>เลขประจำตัวนักเรียน<input id="lSid" inputmode="numeric" placeholder="เช่น 12345"></label>
-            <label>ชั้น / ห้อง<input id="lCls" placeholder="เช่น ม.4/2"></label>
-          </div>
-          <label>เบอร์โทรผู้ปกครอง <span class="hint">(ไม่บังคับ)</span><input id="lTel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
-          <p class="err" id="lErr" role="alert"></p>
-          <button type="submit">เข้าสู่ระบบ</button>
+          <label>อีเมล<input id="iEmail" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com"></label>
+          <label>รหัสผ่าน<input id="iPass" type="password" autocomplete="current-password"></label>
+          <p class="err" id="iErr" role="alert"></p>
+          <button type="submit" id="iBtn">เข้าสู่ระบบ</button>
         </form>
-        <p class="lnote">เปลี่ยนเครื่อง? กรอกเลขประจำตัวเดิม แล้วกดรับบัตรอีกครั้ง จะได้ QR เดิม</p>
+        <p class="lnote">ยังไม่มีบัญชี? <a href="#login-signup">สมัครสมาชิก</a> · สภานักเรียนใช้อีเมลที่ลงทะเบียนเป็นสภาไว้ ระบบจะเปิดหน้าสภาให้เอง</p>
       </div>
-      <div class="lbody" id="lStaff" hidden>
-        <form id="staffForm" novalidate>
-          <label>อีเมล<input id="sEmail" type="email" autocomplete="username" placeholder="อีเมลที่หัวหน้าสภาสร้างให้"></label>
-          <label>รหัสผ่าน<input id="sPass" type="password" autocomplete="current-password"></label>
-          <p class="err" id="sErr" role="alert"></p>
-          <button type="submit" id="sBtn">เข้าสู่ระบบสภา</button>
+      <div class="lbody" id="lUp" hidden>
+        <form id="signupForm" novalidate>
+          <label>ชื่อ–นามสกุล<input id="uName" autocomplete="name" placeholder="เช่น ด.ญ. ใจดี มีสุข"></label>
+          <div class="row">
+            <label>เลขประจำตัวนักเรียน<input id="uSid" inputmode="numeric" placeholder="เช่น 12345"></label>
+            <label>ชั้น / ห้อง<input id="uCls" placeholder="เช่น ม.4/2"></label>
+          </div>
+          <label>เบอร์โทรผู้ปกครอง <span class="hint">(ไม่บังคับ)</span><input id="uTel" type="tel" inputmode="tel"></label>
+          <label>อีเมล<input id="uEmail" type="email" autocomplete="username" inputmode="email"></label>
+          <label>รหัสผ่าน <span class="hint">อย่างน้อย 6 ตัว</span><input id="uPass" type="password" autocomplete="new-password"></label>
+          <p class="err" id="uErr" role="alert"></p><p class="ok" id="uOk" role="status"></p>
+          <button type="submit" id="uBtn">สมัครสมาชิก</button>
         </form>
-        <p class="lnote">บัญชีสภาสร้างได้เฉพาะในหน้า Supabase โดยหัวหน้าสภา</p>
+        <p class="lnote">มีบัญชีแล้ว? <a href="#login">เข้าสู่ระบบ</a></p>
       </div>
     </div>
   </section>
@@ -403,7 +405,7 @@ button.sm{min-height:36px;padding:4px 10px;font-size:14px}
     </form>
   </section>
 
-  <div class="note" id="foot">บัตรถูกจำไว้ในเครื่องนี้ แคปหน้าจอ QR เก็บไว้ด้วย ถ้าเปลี่ยนเครื่องให้ล็อกอินด้วยเลขประจำตัวเดิมแล้วกดรับบัตรอีกครั้ง</div>
+  <div class="note" id="foot">บัตรผูกกับบัญชีของคุณ เข้าสู่ระบบเครื่องไหนก็เห็นบัตร แต่แคปหน้าจอ QR เก็บไว้ด้วย เผื่อวันงานเน็ตไม่ดี</div>
 </main>
 <footer><div>KN ๑๐๙ · คณะกรรมการสภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</div><div class="credit">จัดทำโดย <b>นายนัทธเดช ธรรมมิกะกุล</b></div><div class="copy">© 2569 KN ๑๐๙ Ticket</div></footer>
 
@@ -438,10 +440,14 @@ const myTix=()=>store.get('kn_tickets')||[];
 
 /* ---------- router ---------- */
 function route(){
-  const h=location.hash.slice(1)||'home';const i=h.indexOf('-');const v=i<0?h:h.slice(0,i),arg=i<0?'':h.slice(i+1);
-  if((v==='reg'||v==='tickets'||v==='t'||v==='confirm')&&!profile()){retTo=h;location.replace('#login');return}
-  if(['scan','admin','manage'].includes(v)&&!staff){retTo=h;location.replace('#login-staff');return}
+  const h=location.hash.slice(1)||'home';const i=h.indexOf('-');let v=i<0?h:h.slice(0,i);const arg=i<0?'':h.slice(i+1);
+  const needLogin=(v==='reg'||v==='tickets'||v==='t'||v==='confirm')&&!session;
+  const needStaff=['scan','admin','manage'].includes(v)&&!staff;
   let view='home';
+  if(authReady){
+    if(needLogin||(needStaff&&!session)){retTo=h;location.replace('#login');return}
+    if(needStaff){location.replace('#home');return}
+  }else if(needLogin||needStaff){v='home'}
   if(v==='login')view='login';
   else if(v==='e'&&evById(arg))view='event';
   else if(v==='reg'&&evById(arg))view='reg';
@@ -455,7 +461,7 @@ function route(){
   $('#foot').hidden=['scan','admin','manage','login'].includes(view);
   if(view!=='scan')camStop();
   renderWho();
-  ({login:()=>renderLogin(arg==='staff'),home:renderHome,event:()=>renderEvent(arg),reg:()=>renderReg(arg),confirm:renderSum,ticket:()=>renderTicket(arg),tickets:renderMy,scan:()=>{renderPickers();refresh()},admin:()=>{renderPickers();refresh(true)},manage:renderManage})[view]();
+  ({login:()=>renderLogin(arg==='signup'),home:renderHome,event:()=>renderEvent(arg),reg:()=>renderReg(arg),confirm:renderSum,ticket:()=>renderTicket(arg),tickets:renderMy,scan:()=>{renderPickers();refresh()},admin:()=>{renderPickers();refresh(true)},manage:renderManage})[view]();
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -538,6 +544,8 @@ $('#confirmBtn').onclick=async()=>{
     saved=!error&&data==='ok'}catch(x){saved=false}}
   b.textContent='ยืนยันรับบัตร';
   const list=myTix().filter(x=>!(x.eid===pending.eid&&x.sid===pending.sid));list.push({...pending,saved});store.set('kn_tickets',list);
+  const npr={name:pending.name,sid:pending.sid,cls:pending.cls,tel:pending.tel||''};const opr=profile()||{};
+  if(sb&&session&&(npr.name!==opr.name||npr.sid!==opr.sid||npr.cls!==opr.cls||npr.tel!==(opr.tel||''))){store.set('kn_profile',npr);sb.from('profiles').upsert({id:session.user.id,...npr}).then(()=>{})}
   const id=pending.eid;pending=null;location.hash='t-'+id;
 };
 
@@ -563,41 +571,62 @@ function renderMy(){
     :'<div class="empty">ยังไม่มีบัตร <a href="#home">เลือกงานเพื่อลงทะเบียน</a></div>';
 }
 
-/* ---------- login ---------- */
+/* ---------- auth ---------- */
+let session=null,authReady=!sb;
 function renderWho(){
   const pr=profile();
-  $('#who').innerHTML=(staff?`<a href="#scan"><span class="nm">สภา</span></a>`:'')+(pr?`<a href="#tickets"><span class="nm">${esc(pr.name)}</span></a>`:(staff?'':`<a href="#login">เข้าสู่ระบบ</a>`))+((pr||staff)?`<button type="button" id="logout">ออก</button>`:'');
-  const lo=$('#logout');if(lo)lo.onclick=async()=>{store.del('kn_profile');if(staff&&sb)await sb.auth.signOut();location.hash='home';route()};
+  $('#who').innerHTML=session?`${staff?'<a href="#scan"><span class="nm">สภา</span></a>':''}<a href="#tickets"><span class="nm">${esc(pr&&pr.name?pr.name:(session.user.email||'บัญชีของฉัน'))}</span></a><button type="button" id="logout">ออก</button>`:`<a href="#login">เข้าสู่ระบบ</a>`;
+  const lo=$('#logout');if(lo)lo.onclick=async()=>{store.del('kn_profile');store.del('kn_tickets');await sb.auth.signOut();location.hash='home'};
 }
-function renderLogin(isStaff){
-  $('#lt1').classList.toggle('on',!isStaff);$('#lt2').classList.toggle('on',isStaff);
-  $('#lStu').hidden=isStaff;$('#lStaff').hidden=!isStaff;$('#lErr').textContent='';$('#sErr').textContent='';
-  const pr=profile();if(pr&&!$('#lName').value){$('#lName').value=pr.name;$('#lSid').value=pr.sid;$('#lCls').value=pr.cls;$('#lTel').value=pr.tel||''}
+function renderLogin(up){
+  $('#lt1').classList.toggle('on',!up);$('#lt2').classList.toggle('on',up);$('#lTitle').textContent=up?'สมัครสมาชิก':'เข้าสู่ระบบ';
+  $('#lIn').hidden=up;$('#lUp').hidden=!up;['#iErr','#uErr','#uOk'].forEach(x=>$(x).textContent='');
+  if(!sb)$(up?'#uErr':'#iErr').textContent='ยังไม่ได้ตั้งค่า Supabase ใน config.js';
 }
-$('#loginForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const pr={name:clean($('#lName').value),sid:normSid($('#lSid').value),cls:clean($('#lCls').value),tel:clean($('#lTel').value)};
-  if(!pr.name||!pr.sid||!pr.cls){$('#lErr').textContent='กรุณากรอกชื่อ เลขประจำตัว และชั้น/ห้องให้ครบ';return}
-  store.set('kn_profile',pr);const to=retTo&&!retTo.startsWith('login')?retTo:'home';retTo='';location.hash=to;
-});
-$('#staffForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!sb){$('#sErr').textContent='ยังไม่ได้ตั้งค่า Supabase ใน config.js';return}
-  const b=$('#sBtn');b.disabled=true;$('#sErr').textContent='';
-  const {error}=await sb.auth.signInWithPassword({email:$('#sEmail').value.trim(),password:$('#sPass').value});
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!sb)return;
+  const b=$('#iBtn');b.disabled=true;$('#iErr').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#iEmail').value.trim(),password:$('#iPass').value});
   b.disabled=false;
-  if(error){$('#sErr').textContent='อีเมลหรือรหัสผ่านไม่ถูกต้อง';return}
-  $('#sPass').value='';
+  if(error){$('#iErr').textContent=/confirm/i.test(error.message)?'อีเมลนี้ยังไม่ได้ยืนยัน ให้เปิดลิงก์ยืนยันในอีเมลก่อน':'อีเมลหรือรหัสผ่านไม่ถูกต้อง';return}
+  $('#iPass').value='';
 });
-function setStaff(on){
-  const was=staff;staff=on;
+$('#signupForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!sb)return;$('#uErr').textContent='';$('#uOk').textContent='';
+  const m={name:clean($('#uName').value),sid:normSid($('#uSid').value),cls:clean($('#uCls').value),tel:clean($('#uTel').value)};
+  const email=$('#uEmail').value.trim(),password=$('#uPass').value;
+  if(!m.name||!m.sid||!m.cls){$('#uErr').textContent='กรุณากรอกชื่อ เลขประจำตัว และชั้น/ห้องให้ครบ';return}
+  if(!/^\S+@\S+\.\S+$/.test(email)){$('#uErr').textContent='อีเมลไม่ถูกต้อง';return}
+  if(password.length<6){$('#uErr').textContent='รหัสผ่านต้องมีอย่างน้อย 6 ตัว';return}
+  const b=$('#uBtn');b.disabled=true;
+  const {data,error}=await sb.auth.signUp({email,password,options:{data:m}});
+  b.disabled=false;
+  if(error){$('#uErr').textContent=/registered|exists/i.test(error.message)?'อีเมลนี้สมัครแล้ว ให้กดเข้าสู่ระบบ':/rate|limit/i.test(error.message)?'มีคนสมัครพร้อมกันเยอะ รอสักครู่แล้วลองใหม่':'สมัครไม่สำเร็จ: '+error.message;return}
+  store.set('kn_profile',m);
+  if(!data.session){$('#uOk').textContent='สมัครแล้ว! เปิดอีเมลเพื่อกดยืนยัน แล้วกลับมาเข้าสู่ระบบ';return}
+  $('#uPass').value='';
+});
+async function onSession(s){
+  session=s;
+  if(!s){staff=false;applyStaff();authReady=true;route();return}
+  try{
+    const uid=s.user.id;let pr=null;
+    const {data}=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
+    if(data&&data.name)pr=data;
+    else{const m=s.user.user_metadata||{};if(m.name){pr={id:uid,name:m.name,sid:normSid(m.sid),cls:m.cls||'',tel:m.tel||''};await sb.from('profiles').upsert(pr)}}
+    if(pr)store.set('kn_profile',{name:pr.name,sid:pr.sid,cls:pr.cls||'',tel:pr.tel||''});
+    const st=await sb.rpc('is_staff');staff=!!st.data;
+    const {data:rg}=await sb.from('registrations').select('event_id,sid,name,cls,created_at').eq('user_id',uid);
+    if(rg){const l=myTix();rg.forEach(r=>{if(!l.some(x=>x.eid===r.event_id&&x.sid===r.sid))l.push({eid:r.event_id,sid:r.sid,name:r.name,cls:r.cls,at:Date.parse(r.created_at)||0,saved:true})});store.set('kn_tickets',l)}
+  }catch(x){}
+  applyStaff();authReady=true;
+  if(location.hash.startsWith('#login')){let to=retTo&&!retTo.startsWith('login')?retTo:(staff?'scan':'home');if(!staff&&['scan','admin','manage'].includes(to))to='home';retTo='';location.hash=to}
+  else route();
+}
+function applyStaff(){
   document.querySelectorAll('nav a.staff').forEach(a=>a.hidden=!staff);
-  if(staff&&!was){
-    chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'checkins'},()=>refreshSoon()).on('postgres_changes',{event:'*',schema:'public',table:'registrations'},()=>refreshSoon()).subscribe();
-    if(location.hash.startsWith('#login-staff')){const to=['scan','admin','manage'].includes(retTo)?retTo:'scan';retTo='';location.hash=to;return}
-  }
-  if(!staff&&was&&chan){sb.removeChannel(chan);chan=null}
-  route();
+  if(staff&&!chan)chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'checkins'},()=>refreshSoon()).on('postgres_changes',{event:'*',schema:'public',table:'registrations'},()=>refreshSoon()).subscribe();
+  if(!staff&&chan){sb.removeChannel(chan);chan=null}
 }
 
 /* ---------- staff: shared ---------- */
@@ -652,6 +681,7 @@ async function handle(txt,forceMode){
     else if(r.result==='already_in')verdict('v-warn','เข้างานไปแล้ว',r.name,`ชั้น ${r.cls} · เมื่อ ${tfmt(r.at)} น.`);
     else if(r.result==='already_out')verdict('v-warn','ออกงานไปแล้ว',r.name,`ชั้น ${r.cls} · เมื่อ ${tfmt(r.at)} น.`);
     else if(r.result==='full')verdict('v-warn','งานเต็มแล้ว',r.name,`รับได้ ${r.cap} คน รอให้มีคนออกก่อน`);
+    else if(r.result==='forbidden')verdict('v-bad','ไม่มีสิทธิ์สแกน','','บัญชีนี้ไม่ได้อยู่ในรายชื่อสภา');
     else if(r.result==='not_found')verdict('v-bad','ไม่พบเลขนี้','เลขประจำตัว '+p.sid,'ยังไม่ได้ลงทะเบียน ให้น้องเปิดบัตร QR แล้วสแกนจากบัตร');
     else verdict('v-bad','ไม่พบงานนี้','','');
     refreshSoon();
@@ -748,8 +778,8 @@ route();
 if(sb){
   loadEvents();
   sb.channel('ev').on('postgres_changes',{event:'*',schema:'public',table:'events'},()=>loadEvents()).subscribe();
-  sb.auth.getSession().then(({data})=>setStaff(!!(data&&data.session)));
-  sb.auth.onAuthStateChange((_e,s)=>{if(!!s!==staff)setStaff(!!s)});
+  sb.auth.getSession().then(({data})=>onSession(data&&data.session||null));
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==='INITIAL_SESSION'||ev==='TOKEN_REFRESHED')return;if((s&&s.user.id)!==(session&&session.user.id))setTimeout(()=>onSession(s),0)});
 }
 }
 </script>
