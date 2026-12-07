@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KN ๑๐๙ Ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: school ticketing platform — festive event pages, calm fast tools for the council
+   IDEA: a ticket booth: event posters on a board, a perforated ticket stub, a gate scanner
+   PICTURE: poster banner of the next event on home; the QR ticket; a huge in/out verdict at the gate
+   COLOUR and TYPE: KN109 navy field, ivory ground, ratchaphruek gold accent; Kanit + Sarabun
+   LAYOUT: top bar + tabs, card grid of events, one calm column for forms, stacked on phones */
+:root{color-scheme:light dark;--brand:#1b2a63;--brand2:#0e1638;--accent:#e8b923;--gold:#b8892a;
+--bg:light-dark(#fbf8ef,#0b1024);--card:light-dark(#fff,#141b38);--ink:light-dark(#0e1638,#f3f0e4);--mute:light-dark(#5d6380,#b5b9cf);--line:light-dark(#e6dfc8,#2a3358);--link:light-dark(#1b2a63,#f2cf5b);
+--ok:#0f8a4b;--out:#1f5fbf;--warn:#b86e00;--bad:#b3261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:Kanit,Sarabun,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--link)}
+header{background:linear-gradient(160deg,#22337a,var(--brand) 45%,var(--brand2));color:#fff;border-bottom:4px solid var(--accent);position:sticky;top:0;z-index:5}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px)}
+.brandmark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brandmark img{width:52px;height:45px;object-fit:contain;background:#fff;border-radius:10px;padding:2px}
+.brandmark b{font:600 20px Kanit;display:block;line-height:1}.brandmark small{font-size:12px;opacity:.8}
+nav{max-width:1080px;margin:auto;display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,14px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px 12px 0 0;font:500 15px Kanit;opacity:.78;min-height:42px}
+nav a.on{background:var(--bg);color:var(--link);opacity:1}
+nav a.staff{color:var(--accent)}nav a.staff.on{color:var(--link)}
+nav a[hidden]{display:none}
+main{max-width:1080px;margin:auto;padding:22px max(4vw,14px) 70px}
+section[hidden]{display:none}
+.narrow{max-width:640px;margin:auto}
+.lead{color:var(--mute);margin:6px 0 18px}
+h2.t{font-size:clamp(24px,4.5vw,32px);margin-bottom:4px}
+/* poster banner */
+.poster{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:clamp(22px,5vw,40px);background:radial-gradient(90% 80% at 85% 10%,#33479a 0,transparent 60%),radial-gradient(70% 60% at 0 100%,rgb(232 185 35/.28) 0,transparent 60%),linear-gradient(160deg,#1b2a63,#0e1638);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;box-shadow:0 24px 50px -24px rgb(14 22 56/.7)}
+.poster::after{content:"";position:absolute;right:-50px;bottom:-70px;width:240px;height:240px;border-radius:50%;border:2px solid rgb(232 185 35/.35);pointer-events:none}
+.p-logo{background:#fff;border-radius:22px;padding:12px;box-shadow:0 0 0 3px var(--accent),0 18px 30px -14px #000;transform:rotate(-2deg);max-width:340px;justify-self:center}
+.p-logo img{width:100%;height:auto;display:block}
+.kick{color:var(--accent);font:500 15px Kanit,sans-serif}
+.poster h2{font-size:clamp(32px,6.5vw,50px);margin:6px 0 8px;color:#fff}
+.poster p{margin:0 0 14px;opacity:.9}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.22);padding:6px 12px;border-radius:99px;font-size:15px}
+.chip svg{width:16px;height:16px;flex:none}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px;max-width:280px}
+.cd div{background:rgb(255 255 255/.1);border-radius:12px;padding:8px 4px;text-align:center}
+.cd b{display:block;font:700 26px/1 Kanit;color:var(--accent)}.cd span{font-size:12px;opacity:.85}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:14px;font:600 17px Kanit,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.gold{background:var(--accent);color:#0e1638;box-shadow:0 8px 20px -8px var(--accent)}
+.btn.line{color:#fff;border:1.5px solid rgb(255 255 255/.6);background:transparent}
+.btn.dis{opacity:.55;pointer-events:none}
+.notice{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--accent) 18%,var(--card));border:1px solid var(--accent);border-radius:16px;padding:12px 16px;margin:16px 0 0}
+.notice b{font-family:Kanit;white-space:nowrap}
+/* list */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:28px 0 14px}
+.toolbar h3{font-size:22px;margin-right:auto}
+.seg{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.seg button{background:transparent;color:var(--ink);border:0;border-radius:9px;padding:6px 12px;min-height:38px;font:500 14px Kanit;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--link);box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.search{flex:1 1 220px;max-width:320px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ev{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.ev:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgb(14 22 56/.6)}
+.ev-top{position:relative;height:130px;background:radial-gradient(80% 90% at 80% 0,#33479a,transparent 60%),linear-gradient(160deg,#1b2a63,#0e1638);display:grid;place-items:center}
+.ev-top img{height:100px;width:auto;background:#fff;border-radius:12px;padding:4px}
+.date{position:absolute;left:12px;top:12px;background:var(--accent);color:#0e1638;border-radius:12px;padding:6px 10px;text-align:center;font-family:Kanit;line-height:1}
+.date b{display:block;font-size:22px}.date span{font-size:12px}
+.ev-b{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.ev-b h4{margin:0;font:600 19px/1.2 Kanit}
+.ev-b .m{color:var(--mute);font-size:14px}
+.st{justify-self:start;font:500 13px Kanit;padding:3px 10px;border-radius:99px;color:#fff}
+.st.open{background:var(--ok)}.st.closed{background:var(--warn)}.st.past{background:#6b6f80}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+/* detail */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.card h3{font-size:20px;margin-bottom:10px;color:var(--link)}
+dl.info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+dl.info dt{color:var(--mute)}dl.info dd{margin:0;font-weight:600}
+.lineup{list-style:none;margin:0;padding:0}
+.lineup li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.lineup li:last-child{border:0}
+.lineup b{font:600 16px Kanit;color:var(--gold);white-space:nowrap}
+.howto{counter-reset:h;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.howto li{counter-increment:h;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.howto li::before{content:counter(h);width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font:600 15px Kanit}
+.rules{margin:0;padding-left:1.2em}.rules li{margin:4px 0}
+.back{display:inline-block;margin-bottom:12px;text-decoration:none;font:500 15px Kanit}
+/* forms */
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:16px Sarabun,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+button{font:500 17px Kanit,sans-serif;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--brand);color:#fff}
+button.ghost{background:transparent;color:var(--link);border:1.5px solid var(--link)}
+button.danger{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+button:disabled{opacity:.5}
+.hint{font-weight:400;font-size:14px;color:var(--mute)}
+.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:0}
+.ok{color:var(--ok);font-weight:600;margin:0;min-height:1.4em}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;margin:0 0 20px}
+.steps li{text-align:center;font-size:14px;color:var(--mute);padding-top:10px;border-top:4px solid var(--line)}
+.steps li.on{color:var(--ink);font-weight:600;border-color:var(--accent)}
+.steps li.done{color:var(--link);border-color:var(--brand)}
+.evline{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.evline img{width:44px;height:38px;object-fit:contain;background:#fff;border-radius:8px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 20px;margin-bottom:16px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border:0}.sum span{color:var(--mute)}.sum b{text-align:right}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-bottom:14px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--brand)}
+.acts2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+/* ticket */
+.ticket{margin:8px auto 0;max-width:380px;background:var(--card);border-radius:22px;box-shadow:0 18px 40px -18px rgb(0 0 0/.45),0 0 0 1px var(--line);overflow:hidden}
+.t-head{background:var(--brand);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:3px solid var(--accent)}
+.t-head img{width:76px;height:auto;background:#fff;border-radius:12px;padding:4px;flex:none}
+.t-head small{display:block;opacity:.85;font-size:13px}.t-head .k{font-size:21px}
+.t-qr{padding:22px;display:grid;place-items:center;background:#fff}
+.t-qr img{width:min(260px,70vw);height:auto;image-rendering:pixelated;display:block}
+.perf{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.perf::before,.perf::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-32px}.perf::after{right:-32px}
+.t-body{padding:16px 20px 20px;display:grid;gap:4px}
+.t-body .k{font-size:23px}
+.code{font:600 14px ui-monospace,monospace;letter-spacing:.05em;color:var(--mute)}
+.tip{font-size:14px;color:var(--mute);text-align:center;margin:14px 0}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mylist{display:grid;gap:12px}
+.myt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:16px;padding:12px 16px;text-decoration:none;color:inherit}
+.myt img{width:56px;height:56px;image-rendering:pixelated;background:#fff;border-radius:6px}
+.myt b{font:600 17px Kanit;display:block}.myt span{color:var(--mute);font-size:14px}
+/* staff */
+.picker{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.picker select{flex:1 1 240px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--line);padding:5px;border-radius:14px;margin-bottom:14px}
+.modes button{background:transparent;color:var(--ink);min-height:44px;padding:8px}
+.modes button.on{background:var(--card);color:var(--link);box-shadow:0 2px 6px rgb(0 0 0/.12)}
+.cam{display:grid;place-items:center;gap:8px;border:2px dashed var(--link);border-radius:20px;padding:28px 16px;text-align:center;cursor:pointer;background:color-mix(in srgb,var(--brand) 6%,transparent);font:500 20px Kanit;color:var(--link)}
+.cam svg{width:64px;height:64px}.cam input{display:none}
+.manual{display:flex;gap:8px;margin-top:12px}.manual input{flex:1}
+.verdict{margin-top:18px;border-radius:20px;padding:22px;color:#fff;text-align:center;display:none}
+.verdict.show{display:block;animation:pop .35s ease-out}
+.verdict .big{font:700 clamp(32px,9vw,50px)/1 Kanit}
+.verdict .who{font:500 22px Kanit;margin-top:10px}.verdict .sub{opacity:.92;margin-top:4px}
+.v-in{background:var(--ok)}.v-out{background:var(--out)}.v-warn{background:var(--warn)}.v-bad{background:#5b5b5b}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@media (prefers-reduced-motion:reduce){.verdict.show{animation:none}.ev{transition:none}}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat.big{grid-column:span 1;background:var(--brand);border-color:var(--brand);color:#fff}.stat.big b{color:var(--accent)}.stat.big span{color:#fff;opacity:.85}
+.stat.wait b{color:var(--warn)}
+.live{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.live .stat{padding:10px 12px}.live .stat b{font-size:clamp(22px,6vw,30px)}.live .stat span{font-size:12px;white-space:nowrap;display:block}.live .stat.big span{white-space:normal}
+.capline{font-size:14px;color:var(--mute);margin:-6px 0 18px}
+.p-none{background:#8a8d99}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font:700 clamp(26px,6vw,38px)/1 Kanit;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.stat.in b{color:var(--ok)}.stat.out b{color:var(--out)}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 18px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--accent));border-radius:99px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 200px}.tools select{flex:0 1 170px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:13px;white-space:nowrap}
+.p-in{background:var(--ok)}.p-out{background:var(--out)}
+.evrows{display:grid;gap:10px;margin-top:10px}
+.evrow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex-wrap:wrap}
+.evrow div{flex:1 1 200px}.evrow b{font:600 17px Kanit;display:block}
+.evrow span{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:18px}
+.sample{font-size:13px;color:var(--mute);margin-top:6px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:22px 16px 30px;border-top:1px solid var(--line);margin-top:10px;display:grid;gap:4px}
+footer .credit{font-size:14px;color:var(--ink)}footer .credit b{font-family:Kanit;font-weight:500;color:var(--link)}footer .copy{font-size:12px}
+@media(max-width:700px){.poster{grid-template-columns:minmax(0,1fr)}.p-logo{max-width:240px;order:-1}.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat.big{grid-column:1/-1}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}.brandmark small{display:none}}
+
+/* login */
+.who{margin-left:auto;display:flex;gap:8px;align-items:center}
+.who a,.who button{color:#fff;text-decoration:none;font:500 14px Kanit;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.25);border-radius:99px;padding:6px 14px;min-height:36px;display:inline-flex;align-items:center}
+.who .nm{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.login{max-width:460px;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 50px -30px rgb(14 22 56/.6)}
+.l-top{background:linear-gradient(160deg,#22337a,var(--brand) 50%,var(--brand2));color:#fff;text-align:center;padding:24px 20px 20px;border-bottom:4px solid var(--accent)}
+.l-top img{width:150px;height:auto;background:#fff;border-radius:18px;padding:6px;box-shadow:0 0 0 3px var(--accent)}
+.l-top h2{font-size:26px;margin-top:14px;color:#fff}.l-top p{margin:4px 0 0;opacity:.85;font-size:15px}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.ltabs a{text-align:center;padding:14px;text-decoration:none;color:var(--mute);font:500 16px Kanit;border-bottom:3px solid transparent;min-height:48px}
+.ltabs a.on{color:var(--link);border-color:var(--accent)}
+.lbody{padding:20px}
+.pin{letter-spacing:.5em;text-align:center;font:600 26px ui-monospace,monospace}
+.lnote{font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center}
+.prof{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.prof .av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--accent);display:grid;place-items:center;font:600 18px Kanit;flex:none}
+.prof div{flex:1}.prof b{display:block;font:600 17px Kanit}.prof span{color:var(--mute);font-size:14px}
+.camwrap{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1/1;max-height:62vh;margin:0 auto 10px}
+.camwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.camwrap .frame{position:absolute;inset:16%;border:3px solid var(--accent);border-radius:18px;box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+.camctl{display:flex;gap:8px;flex-wrap:wrap}.camctl>*{flex:1 1 140px}
+.ghostbtn{display:flex;align-items:center;justify-content:center;font:500 17px Kanit;border:1.5px solid var(--link);color:var(--link);border-radius:12px;min-height:48px;cursor:pointer;padding:0 14px}
+[hidden]{display:none!important}
+.notice{flex-wrap:wrap}.notice b{flex:none}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+.picker button{flex:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<meta name="theme-color" content="#1b2a63">
+<link rel="icon" href="kn109.jpg">
+<link rel="apple-touch-icon" href="kn109.jpg">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brandmark" href="#home"><img src="kn109.jpg" alt=""><span><b>KN ๑๐๙ Ticket</b><small>สภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</small></span></a>
+    <div class="who" id="who"></div>
+  </div>
+  <nav>
+    <a href="#home" data-n="home">หน้าแรก</a>
+    <a href="#tickets" data-n="tickets">บัตร</a>
+    <a href="#scan" data-n="scan" class="staff" hidden>สแกน</a>
+    <a href="#admin" data-n="admin" class="staff" hidden>สรุปยอด</a>
+    <a href="#manage" data-n="manage" class="staff" hidden>จัดการ</a>
+  </nav>
+</header>
+
+<main>
+  <div class="notice" id="setup" hidden><b>ยังไม่ได้ตั้งค่า</b><span>ใส่ Project URL และ anon key ของ Supabase ในไฟล์ config.js ก่อน (ดูคู่มือ) ตอนนี้ยังรับบัตรได้ แต่ข้อมูลยังไม่ถูกบันทึก</span></div>
+
+  <!-- LOGIN -->
+  <section id="v-login" hidden>
+    <div class="login">
+      <div class="l-top"><img src="kn109.jpg" alt="โลโก้ KN ๑๐๙"><h2>เข้าสู่ระบบ</h2><p>KN ๑๐๙ Ticket · สภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</p></div>
+      <div class="ltabs"><a href="#login" id="lt1">นักเรียน</a><a href="#login-staff" id="lt2">สภานักเรียน</a></div>
+      <div class="lbody" id="lStu">
+        <form id="loginForm" novalidate>
+          <label>ชื่อ–นามสกุล<input id="lName" autocomplete="name" placeholder="เช่น ด.ญ. ใจดี มีสุข"></label>
+          <div class="row">
+            <label>เลขประจำตัวนักเรียน<input id="lSid" inputmode="numeric" placeholder="เช่น 12345"></label>
+            <label>ชั้น / ห้อง<input id="lCls" placeholder="เช่น ม.4/2"></label>
+          </div>
+          <label>เบอร์โทรผู้ปกครอง <span class="hint">(ไม่บังคับ)</span><input id="lTel" type="tel" inputmode="tel" placeholder="08x-xxx-xxxx"></label>
+          <p class="err" id="lErr" role="alert"></p>
+          <button type="submit">เข้าสู่ระบบ</button>
+        </form>
+        <p class="lnote">เปลี่ยนเครื่อง? กรอกเลขประจำตัวเดิม แล้วกดรับบัตรอีกครั้ง จะได้ QR เดิม</p>
+      </div>
+      <div class="lbody" id="lStaff" hidden>
+        <form id="staffForm" novalidate>
+          <label>อีเมล<input id="sEmail" type="email" autocomplete="username" placeholder="อีเมลที่หัวหน้าสภาสร้างให้"></label>
+          <label>รหัสผ่าน<input id="sPass" type="password" autocomplete="current-password"></label>
+          <p class="err" id="sErr" role="alert"></p>
+          <button type="submit" id="sBtn">เข้าสู่ระบบสภา</button>
+        </form>
+        <p class="lnote">บัญชีสภาสร้างได้เฉพาะในหน้า Supabase โดยหัวหน้าสภา</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="v-home" hidden>
+    <div id="feat"></div>
+    <div class="toolbar">
+      <h3>งานทั้งหมด</h3>
+      <div class="seg" id="seg"><button type="button" data-f="all" class="on">ทั้งหมด</button><button type="button" data-f="open">เปิดลงทะเบียน</button><button type="button" data-f="past">จบแล้ว</button></div>
+      <input class="search" id="hq" placeholder="ค้นหางาน" aria-label="ค้นหางาน">
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="cardsEmpty" hidden>ไม่พบงาน</div>
+  </section>
+
+  <!-- EVENT -->
+  <section id="v-event" hidden>
+    <a class="back" href="#home">← งานทั้งหมด</a>
+    <div id="evPoster"></div>
+    <div id="evNotice"></div>
+    <div class="grid2">
+      <div class="card"><h3>ข้อมูลงาน</h3><dl class="info" id="evInfo"></dl></div>
+      <div class="card"><h3>กำหนดการ</h3><ul class="lineup" id="evLine"></ul></div>
+      <div class="card"><h3>ขั้นตอนรับบัตร</h3><ol class="howto"><li>กด “ลงทะเบียนรับบัตร” แล้วตรวจชื่อ เลขประจำตัว และห้อง</li><li>ติ๊กยืนยันว่าข้อมูลถูกต้อง</li><li>ได้บัตร QR ทันที เก็บไว้ในแท็บ “บัตร” และแคปหน้าจอไว้</li><li>วันงาน ยื่น QR ให้สภาสแกนตอนเข้าและตอนออก</li></ol></div>
+      <div class="card"><h3>ข้อควรรู้</h3><ul class="rules" id="evRules"></ul></div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="v-reg" hidden class="narrow">
+    <ol class="steps" data-s="1"><li>กรอกข้อมูล</li><li>ยืนยัน</li><li>รับบัตร</li></ol>
+    <div class="evline" id="regEv"></div>
+    <h2 class="t">ลงทะเบียนรับบัตร</h2>
+    <p class="lead">ชื่อบนบัตรใช้ยืนยันตัวตนตอนเข้างาน</p>
+    <form id="regForm" novalidate>
+      <label>ชื่อ–นามสกุล<input id="fName" autocomplete="name"></label>
+      <div class="row">
+        <label>เลขประจำตัวนักเรียน<input id="fSid" inputmode="numeric"></label>
+        <label>ชั้น / ห้อง<input id="fCls"></label>
+      </div>
+      <label>เบอร์โทรผู้ปกครอง <span class="hint">(ไม่บังคับ)</span><input id="fTel" type="tel" inputmode="tel"></label>
+      <p class="err" id="regErr" role="alert"></p>
+      <button type="submit">ถัดไป: ตรวจสอบข้อมูล</button>
+    </form>
+  </section>
+
+  <section id="v-confirm" hidden class="narrow">
+    <ol class="steps" data-s="2"><li>กรอกข้อมูล</li><li>ยืนยัน</li><li>รับบัตร</li></ol>
+    <h2 class="t">ตรวจสอบข้อมูลก่อนรับบัตร</h2>
+    <p class="lead">ถ้าข้อมูลผิด กด “แก้ไข” เพื่อกลับไปแก้</p>
+    <div class="sum" id="sum"></div>
+    <label class="chk"><input type="checkbox" id="agree">ข้อมูลถูกต้อง และยอมรับข้อควรรู้ของงาน</label>
+    <p class="err" id="cErr" role="alert"></p>
+    <div class="acts2"><button type="button" class="ghost" id="backBtn">แก้ไข</button><button type="button" id="confirmBtn">ยืนยันรับบัตร</button></div>
+  </section>
+
+  <section id="v-ticket" hidden class="narrow">
+    <ol class="steps" data-s="3"><li>กรอกข้อมูล</li><li>ยืนยัน</li><li>รับบัตร</li></ol>
+    <div id="ticketWrap"></div>
+  </section>
+
+  <section id="v-tickets" hidden class="narrow">
+    <h2 class="t">บัตรของฉัน</h2>
+    <p class="lead">แตะเพื่อเปิด QR</p>
+    <div class="mylist" id="mylist"></div>
+  </section>
+
+  <!-- STAFF: SCAN -->
+  <section id="v-scan" hidden class="narrow">
+    <h2 class="t">สแกนบัตรที่ประตู</h2>
+    <div class="picker"><select id="scanEv" aria-label="เลือกงาน"></select></div>
+    <div class="live" id="scanStats"></div>
+    <div class="modes" role="group" aria-label="โหมดสแกน">
+      <button type="button" data-m="auto" class="on">อัตโนมัติ</button><button type="button" data-m="in">เข้างาน</button><button type="button" data-m="out">ออกงาน</button>
+    </div>
+    <div class="camwrap" id="camwrap" hidden><video id="vid" playsinline muted></video><div class="frame"></div></div>
+    <div class="camctl">
+      <button type="button" id="camOn">เปิดกล้องสแกนสด</button>
+      <button type="button" class="ghost" id="camOff" hidden>ปิดกล้อง</button>
+      <label class="ghostbtn">ถ่ายรูปแทน<input type="file" id="camIn" accept="image/*" capture="environment" hidden></label>
+    </div>
+    <form class="manual" id="manForm"><input id="manIn" placeholder="หรือพิมพ์เลขประจำตัว / ยิงเครื่องสแกน" aria-label="รหัสบัตร" autocomplete="off"><button type="submit">ตกลง</button></form>
+    <div class="verdict" id="verdict" role="status" aria-live="assertive"></div>
+    <canvas id="cv" hidden></canvas>
+  </section>
+
+  <!-- STAFF: DASHBOARD -->
+  <section id="v-admin" hidden>
+    <h2 class="t">สรุปยอดผู้เข้างาน</h2>
+    <p class="lead" id="liveNote">อัปเดตสดจากทุกเครื่องที่สแกน</p>
+    <div class="picker"><select id="admEv" aria-label="เลือกงาน"></select><button type="button" class="ghost" id="reload">รีเฟรช</button></div>
+    <div class="stats">
+      <div class="stat big"><b id="sIn">0</b><span>อยู่ในคอนเสิร์ตตอนนี้</span></div>
+      <div class="stat"><b id="sReg">0</b><span>ลงทะเบียน</span></div>
+      <div class="stat in"><b id="sEnt">0</b><span>เข้างานแล้ว</span></div>
+      <div class="stat out"><b id="sOut">0</b><span>ออกแล้ว</span></div>
+      <div class="stat wait"><b id="sWait">0</b><span>ยังไม่มา</span></div>
+    </div>
+    <div class="meter" id="meter" hidden><i id="meterI"></i></div>
+    <p class="capline" id="capline"></p>
+    <div class="tools">
+      <input id="q" placeholder="ค้นหาชื่อ เลขประจำตัว หรือห้อง" aria-label="ค้นหา">
+      <select id="flt" aria-label="กรองสถานะ"><option value="">ทุกสถานะ</option><option value="in">อยู่ในงาน</option><option value="out">ออกแล้ว</option><option value="none">ยังไม่มา</option></select>
+      <button type="button" class="ghost" id="copyCsv">คัดลอกเป็น CSV</button>
+    </div>
+    <table class="stack"><thead><tr><th>ชื่อ</th><th>เลขประจำตัว</th><th>ห้อง</th><th>สถานะ</th><th>เข้า</th><th>ออก</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="empty" id="empty">กำลังโหลด…</div>
+  </section>
+
+  <!-- STAFF: MANAGE -->
+  <section id="v-manage" hidden class="narrow">
+    <h2 class="t">จัดการงาน</h2>
+    <p class="lead">สร้างงานใหม่ แก้รายละเอียด เปิด/ปิดรับลงทะเบียน และประกาศถึงผู้เข้างาน</p>
+    <div class="evrows" id="evrows"></div>
+    <h3 style="margin:26px 0 12px;font-size:22px" id="formTitle">สร้างงานใหม่</h3>
+    <form id="evForm" novalidate>
+      <label>ชื่องาน<input id="eName"></label>
+      <label>คำโปรย<input id="eTag"></label>
+      <div class="row">
+        <label>วันเวลาเริ่มงาน<input id="eStart" type="datetime-local"></label>
+        <label>ประตูเปิด<input id="eDoors" placeholder="เช่น 16:30 น."></label>
+      </div>
+      <label>สถานที่<input id="ePlace"></label>
+      <div class="row">
+        <label>ค่าเข้าชม<input id="ePrice" placeholder="เช่น ฟรี"></label>
+        <label>การแต่งกาย<input id="eDress" placeholder="เช่น ชุดนักเรียน"></label>
+      </div>
+      <div class="row">
+        <label>ความจุ (คน) <span class="hint">เว้นว่าง = ไม่จำกัด</span><input id="eCap" type="number" min="0" inputmode="numeric"></label>
+        <label>สถานะ<select id="eStatus"><option value="open">เปิดลงทะเบียน</option><option value="closed">ปิดรับลงทะเบียน</option></select></label>
+      </div>
+      <label>กำหนดการ <span class="hint">บรรทัดละรายการ เช่น “17:30 พิธีเปิด”</span><textarea id="eLine"></textarea></label>
+      <label>ข้อควรรู้ <span class="hint">บรรทัดละข้อ</span><textarea id="eRules"></textarea></label>
+      <label>ประกาศ <span class="hint">แสดงเป็นแถบสีทองบนหน้างาน</span><input id="eNotice"></label>
+      <p class="err" id="eErr" role="alert"></p><p class="ok" id="eOk" role="status"></p>
+      <div class="acts2"><button type="button" class="ghost" id="eReset">ล้างฟอร์ม</button><button type="submit" id="eSave">บันทึกงาน</button></div>
+    </form>
+  </section>
+
+  <div class="note" id="foot">บัตรถูกจำไว้ในเครื่องนี้ แคปหน้าจอ QR เก็บไว้ด้วย ถ้าเปลี่ยนเครื่องให้ล็อกอินด้วยเลขประจำตัวเดิมแล้วกดรับบัตรอีกครั้ง</div>
+</main>
+<footer><div>KN ๑๐๙ · คณะกรรมการสภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช</div><div class="credit">จัดทำโดย <b>นายนัทธเดช ธรรมมิกะกุล</b></div><div class="copy">© 2569 KN ๑๐๙ Ticket</div></footer>
+
+<script>
+{
+const CFG=window.KN_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=v=>String(v||'').replace(/\|/g,' ').trim().slice(0,80);
+const normSid=v=>String(v||'').replace(/[^A-Za-z0-9-]/g,'').slice(0,40);
+const tfmt=v=>v?new Date(v).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ico={cal:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 7h12M5 1.5v3M11 1.5v3"/></svg>',clk:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.5 1.6"/></svg>',pin:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>'};
+
+const ready=CFG.url&&/^https:\/\//.test(CFG.url)&&CFG.anonKey&&!/ใส่/.test(CFG.anonKey)&&window.supabase;
+const sb=ready?window.supabase.createClient(CFG.url,CFG.anonKey):null;
+$('#setup').hidden=!!sb;
+
+const DEFAULT_EVENT={id:'kn109',name:'คอนเสิร์ต KN ๑๐๙',tag:'ค่ำคืนแห่งดนตรีโดยคณะกรรมการสภานักเรียน โรงเรียนกัลยาณีศรีธรรมราช',start:'',doors:'',place:'โรงเรียนกัลยาณีศรีธรรมราช',price:'ฟรี (ต้องลงทะเบียน)',dress:'ชุดนักเรียน',cap:0,status:'open',notice:'',line:'',rules:'ทุกคนต้องสแกน QR ทั้งตอนเข้าและตอนออกจากงาน\nบัตร 1 ใบ ใช้ได้ 1 คน ห้ามส่งต่อให้ผู้อื่น'};
+let events=[DEFAULT_EVENT],staff=false,pending=null,mode='auto',busy=false,homeF='all',editId=null,retTo='',rows=[],stats=null,chan=null;
+const evById=id=>events.find(e=>e.id===id)||null;
+const fromRow=r=>({id:r.id,name:r.name,tag:r.tag||'',start:r.start_at||'',doors:r.doors||'',place:r.place||'',price:r.price||'',dress:r.dress||'',cap:r.cap||0,status:r.status||'open',line:r.line||'',rules:r.rules||'',notice:r.notice||''});
+const ts=e=>Date.parse(e.start)||0;
+const isPast=e=>ts(e)&&ts(e)+6*3600e3<Date.now();
+const stOf=e=>isPast(e)?'past':e.status==='closed'?'closed':'open';
+const stTxt={open:'เปิดลงทะเบียน',closed:'ปิดรับลงทะเบียน',past:'จบแล้ว'};
+const dText=e=>ts(e)?new Date(ts(e)).toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'รอประกาศ';
+const tText=e=>ts(e)?new Date(ts(e)).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':'รอประกาศ';
+const lines=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean);
+const profile=()=>store.get('kn_profile');
+const myTix=()=>store.get('kn_tickets')||[];
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home';const i=h.indexOf('-');const v=i<0?h:h.slice(0,i),arg=i<0?'':h.slice(i+1);
+  if((v==='reg'||v==='tickets'||v==='t'||v==='confirm')&&!profile()){retTo=h;location.replace('#login');return}
+  if(['scan','admin','manage'].includes(v)&&!staff){retTo=h;location.replace('#login-staff');return}
+  let view='home';
+  if(v==='login')view='login';
+  else if(v==='e'&&evById(arg))view='event';
+  else if(v==='reg'&&evById(arg))view='reg';
+  else if(v==='confirm'&&pending)view='confirm';
+  else if(v==='t'&&myTix().some(t=>t.eid===arg))view='ticket';
+  else if(v==='tickets')view='tickets';
+  else if(['scan','admin','manage'].includes(v))view=v;
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+view);
+  const navKey={event:'home',reg:'home',confirm:'home',ticket:'tickets'}[view]||view;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===navKey));
+  $('#foot').hidden=['scan','admin','manage','login'].includes(view);
+  if(view!=='scan')camStop();
+  renderWho();
+  ({login:()=>renderLogin(arg==='staff'),home:renderHome,event:()=>renderEvent(arg),reg:()=>renderReg(arg),confirm:renderSum,ticket:()=>renderTicket(arg),tickets:renderMy,scan:()=>{renderPickers();refresh()},admin:()=>{renderPickers();refresh(true)},manage:renderManage})[view]();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+function rerender(){const h=location.hash.slice(1);if(!$('#v-home').hidden)renderHome();else if(!$('#v-event').hidden)renderEvent(h.slice(2));else if(!$('#v-manage').hidden)renderManage();else if(!$('#v-scan').hidden||!$('#v-admin').hidden)renderPickers()}
+
+/* ---------- events data ---------- */
+async function loadEvents(){
+  if(!sb)return;
+  const {data,error}=await sb.from('events').select('*');
+  if(!error&&data){events=data.length?data.map(fromRow):[DEFAULT_EVENT];rerender()}
+}
+
+/* ---------- home ---------- */
+function posterHTML(e,full){
+  const st=stOf(e);
+  return `<div class="poster"><div>
+    <div class="kick">สภานักเรียนโรงเรียนกัลยาณีศรีธรรมราช ขอเชิญ</div>
+    <h2>${esc(e.name)}</h2><p>${esc(e.tag)}</p>
+    <div class="chips"><span class="chip">${ico.cal}${esc(dText(e))}</span><span class="chip">${ico.clk}${esc(tText(e))}</span><span class="chip">${ico.pin}${esc(e.place||'รอประกาศ')}</span></div>
+    <div class="cd" data-cd="${esc(e.start||'')}" hidden></div>
+    <div class="cta">${st==='open'?`<a class="btn gold" href="#reg-${esc(e.id)}">ลงทะเบียนรับบัตร</a>`:`<span class="btn gold dis">${esc(stTxt[st])}</span>`}
+    ${full?(myTix().some(t=>t.eid===e.id)?`<a class="btn line" href="#t-${esc(e.id)}">ดูบัตรของฉัน</a>`:''):`<a class="btn line" href="#e-${esc(e.id)}">รายละเอียดงาน</a>`}</div>
+  </div><div class="p-logo"><img src="kn109.jpg" alt="โลโก้ KN ๑๐๙"></div></div>`;
+}
+function renderHome(){
+  const list=events.slice().sort((a,b)=>(ts(a)||9e15)-(ts(b)||9e15));
+  const feat=list.find(e=>stOf(e)!=='past')||list[0];
+  $('#feat').innerHTML=feat?posterHTML(feat,false)+(feat.notice?`<div class="notice"><b>ประกาศ</b><span>${esc(feat.notice)}</span></div>`:''):'';
+  const q=$('#hq').value.trim().toLowerCase();
+  const shown=list.filter(e=>(homeF==='all'||(homeF==='past'?stOf(e)==='past':stOf(e)==='open'))&&(!q||(e.name+' '+e.place).toLowerCase().includes(q)));
+  $('#cards').innerHTML=shown.map(e=>{const d=ts(e)?new Date(ts(e)):null,st=stOf(e);
+    return `<a class="ev" href="#e-${esc(e.id)}"><div class="ev-top">${d?`<div class="date"><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString('th-TH',{month:'short'}))}</span></div>`:''}<img src="kn109.jpg" alt=""></div>
+    <div class="ev-b"><span class="st ${st}">${stTxt[st]}</span><h4>${esc(e.name)}</h4><div class="m">${esc(dText(e))} · ${esc(tText(e))}</div><div class="m">${esc(e.place||'')}</div></div></a>`}).join('');
+  $('#cardsEmpty').hidden=shown.length>0;tick();
+}
+$('#seg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;homeF=b.dataset.f;$('#seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHome()});
+$('#hq').addEventListener('input',renderHome);
+function tick(){document.querySelectorAll('[data-cd]').forEach(cd=>{const t=Date.parse(cd.dataset.cd);if(!t||t<Date.now()){cd.hidden=true;return}
+  let m=Math.floor((t-Date.now())/60000);const d=Math.floor(m/1440);m-=d*1440;const h=Math.floor(m/60);m-=h*60;
+  cd.hidden=false;cd.innerHTML=[[d,'วัน'],[h,'ชั่วโมง'],[m,'นาที']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')})}
+setInterval(tick,30000);
+
+function renderEvent(id){
+  const e=evById(id);
+  $('#evPoster').innerHTML=posterHTML(e,true);
+  $('#evNotice').innerHTML=e.notice?`<div class="notice"><b>ประกาศ</b><span>${esc(e.notice)}</span></div>`:'';
+  $('#evInfo').innerHTML=[['วันที่',dText(e)],['ประตูเปิด',e.doors||'รอประกาศ'],['เริ่มการแสดง',tText(e)],['สถานที่',e.place||'รอประกาศ'],['ค่าเข้าชม',e.price||'-'],['การแต่งกาย',e.dress||'-'],['รับได้',e.cap?e.cap+' คน':'ไม่จำกัด']].map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const ln=lines(e.line);
+  $('#evLine').innerHTML=ln.length?ln.map(l=>{const m=l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/);return `<li><b>${esc(m?m[1]:'')}</b><span>${esc(m?m[2]:l)}</span></li>`}).join(''):'<li><span>รอประกาศ</span></li>';
+  const r=lines(e.rules);$('#evRules').innerHTML=r.length?r.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>-</li>';tick();
+}
+
+/* ---------- register ---------- */
+document.querySelectorAll('.steps').forEach(o=>{const n=+o.dataset.s;[...o.children].forEach((li,i)=>li.className=i+1<n?'done':i+1===n?'on':'')});
+let regEid=null;
+function renderReg(id){
+  const e=evById(id);regEid=id;
+  $('#regEv').innerHTML=`<img src="kn109.jpg" alt=""><div><b class="k" style="font-size:17px">${esc(e.name)}</b><div class="hint">${esc(dText(e))} · ${esc(e.place||'')}</div></div>`;
+  const st=stOf(e);$('#regForm button[type=submit]').disabled=st!=='open';$('#regErr').textContent=st!=='open'?'งานนี้'+stTxt[st]+'แล้ว':'';
+  const pr=profile();if(pr){$('#fName').value=pr.name;$('#fSid').value=pr.sid;$('#fCls').value=pr.cls;$('#fTel').value=pr.tel||''}
+}
+$('#regForm').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const t={eid:regEid,name:clean($('#fName').value),sid:normSid($('#fSid').value),cls:clean($('#fCls').value),tel:clean($('#fTel').value),at:Date.now()};
+  if(!t.name||!t.sid||!t.cls){$('#regErr').textContent='กรุณากรอกชื่อ เลขประจำตัว และชั้น/ห้องให้ครบ (เลขประจำตัวใช้ตัวเลขหรือตัวอักษรอังกฤษ)';return}
+  $('#regErr').textContent='';pending=t;location.hash='confirm';
+});
+function renderSum(){
+  const t=pending,e=evById(t.eid);
+  $('#sum').innerHTML=[['งาน',e.name],['วันที่',dText(e)],['ชื่อ–นามสกุล',t.name],['เลขประจำตัว',t.sid],['ชั้น / ห้อง',t.cls],['เบอร์ผู้ปกครอง',t.tel||'-']].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+  $('#agree').checked=false;$('#cErr').textContent='';$('#confirmBtn').disabled=false;
+}
+$('#backBtn').onclick=()=>{location.hash='reg-'+pending.eid};
+$('#confirmBtn').onclick=async()=>{
+  if(!$('#agree').checked){$('#cErr').textContent='กรุณาติ๊กยืนยันว่าข้อมูลถูกต้อง';return}
+  const b=$('#confirmBtn');b.disabled=true;b.textContent='กำลังบันทึก…';
+  let saved=!sb?false:null;
+  if(sb){try{const {data,error}=await sb.rpc('register',{p_event:pending.eid,p_sid:pending.sid,p_name:pending.name,p_cls:pending.cls,p_tel:pending.tel||''});
+    if(!error&&data==='closed'){$('#cErr').textContent='งานนี้ปิดรับลงทะเบียนแล้ว';b.disabled=false;b.textContent='ยืนยันรับบัตร';return}
+    saved=!error&&data==='ok'}catch(x){saved=false}}
+  b.textContent='ยืนยันรับบัตร';
+  const list=myTix().filter(x=>!(x.eid===pending.eid&&x.sid===pending.sid));list.push({...pending,saved});store.set('kn_tickets',list);
+  const id=pending.eid;pending=null;location.hash='t-'+id;
+};
+
+/* ---------- tickets ---------- */
+function qrImg(text,cell){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'M');q.addData(text,'Byte');q.make();return q.createDataURL(cell||8,4)}
+const payload=t=>['CN2',t.eid,t.sid,t.name,t.cls].join('|');
+function renderTicket(id){
+  const pr=profile(),t=myTix().filter(x=>x.eid===id).find(x=>!pr||x.sid===normSid(pr.sid))||myTix().find(x=>x.eid===id),e=evById(id)||{name:'งาน',place:''};
+  let src='';try{src=qrImg(payload(t))}catch(err){}
+  $('#ticketWrap').innerHTML=`<div class="ticket">
+    <div class="t-head"><div><small>บัตรเข้างาน · ${esc(dText(e))}</small><div class="k">${esc(e.name)}</div><small>${esc(e.place||'')}</small></div><img src="kn109.jpg" alt=""></div>
+    <div class="t-qr">${src?`<img alt="QR บัตรของ ${esc(t.name)}" src="${src}">`:'<p>โหลดตัวสร้าง QR ไม่สำเร็จ ลองรีเฟรชหน้า</p>'}</div>
+    <div class="perf"></div>
+    <div class="t-body"><div class="k">${esc(t.name)}</div><div>ชั้น ${esc(t.cls)} · เลขประจำตัว ${esc(t.sid)}</div><div class="code">ประตูเปิด ${esc(e.doors||'-')}${t.saved===false?' · ยังส่งรายชื่อไม่สำเร็จ (บัตรยังใช้ได้)':''}</div></div>
+  </div>
+  <p class="tip">กดค้างที่ QR เพื่อบันทึกรูป หรือแคปหน้าจอเก็บไว้ · ยื่นให้สภาสแกนตอนเข้าและออกงาน</p>
+  <div class="acts"><a class="btn line" style="color:var(--link);border-color:var(--link)" href="#tickets">บัตรทั้งหมด</a><a class="btn line" style="color:var(--link);border-color:var(--link)" href="#e-${esc(id)}">รายละเอียดงาน</a></div>`;
+}
+function renderMy(){
+  const pr=profile(),l=myTix().filter(t=>!pr||t.sid===normSid(pr.sid));
+  $('#mylist').innerHTML=l.length?l.slice().reverse().map(t=>{const e=evById(t.eid)||{name:'งานที่ถูกลบแล้ว'};let s='';try{s=qrImg(payload(t),2)}catch(x){}
+    return `<a class="myt" href="#t-${esc(t.eid)}">${s?`<img src="${s}" alt="">`:'<span></span>'}<div><b>${esc(e.name)}</b><span>${esc(t.name)} · ${esc(dText(e))}</span></div><span>›</span></a>`}).join('')
+    :'<div class="empty">ยังไม่มีบัตร <a href="#home">เลือกงานเพื่อลงทะเบียน</a></div>';
+}
+
+/* ---------- login ---------- */
+function renderWho(){
+  const pr=profile();
+  $('#who').innerHTML=(staff?`<a href="#scan"><span class="nm">สภา</span></a>`:'')+(pr?`<a href="#tickets"><span class="nm">${esc(pr.name)}</span></a>`:(staff?'':`<a href="#login">เข้าสู่ระบบ</a>`))+((pr||staff)?`<button type="button" id="logout">ออก</button>`:'');
+  const lo=$('#logout');if(lo)lo.onclick=async()=>{store.del('kn_profile');if(staff&&sb)await sb.auth.signOut();location.hash='home';route()};
+}
+function renderLogin(isStaff){
+  $('#lt1').classList.toggle('on',!isStaff);$('#lt2').classList.toggle('on',isStaff);
+  $('#lStu').hidden=isStaff;$('#lStaff').hidden=!isStaff;$('#lErr').textContent='';$('#sErr').textContent='';
+  const pr=profile();if(pr&&!$('#lName').value){$('#lName').value=pr.name;$('#lSid').value=pr.sid;$('#lCls').value=pr.cls;$('#lTel').value=pr.tel||''}
+}
+$('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const pr={name:clean($('#lName').value),sid:normSid($('#lSid').value),cls:clean($('#lCls').value),tel:clean($('#lTel').value)};
+  if(!pr.name||!pr.sid||!pr.cls){$('#lErr').textContent='กรุณากรอกชื่อ เลขประจำตัว และชั้น/ห้องให้ครบ';return}
+  store.set('kn_profile',pr);const to=retTo&&!retTo.startsWith('login')?retTo:'home';retTo='';location.hash=to;
+});
+$('#staffForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!sb){$('#sErr').textContent='ยังไม่ได้ตั้งค่า Supabase ใน config.js';return}
+  const b=$('#sBtn');b.disabled=true;$('#sErr').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#sEmail').value.trim(),password:$('#sPass').value});
+  b.disabled=false;
+  if(error){$('#sErr').textContent='อีเมลหรือรหัสผ่านไม่ถูกต้อง';return}
+  $('#sPass').value='';
+});
+function setStaff(on){
+  const was=staff;staff=on;
+  document.querySelectorAll('nav a.staff').forEach(a=>a.hidden=!staff);
+  if(staff&&!was){
+    chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'checkins'},()=>refreshSoon()).on('postgres_changes',{event:'*',schema:'public',table:'registrations'},()=>refreshSoon()).subscribe();
+    if(location.hash.startsWith('#login-staff')){const to=['scan','admin','manage'].includes(retTo)?retTo:'scan';retTo='';location.hash=to;return}
+  }
+  if(!staff&&was&&chan){sb.removeChannel(chan);chan=null}
+  route();
+}
+
+/* ---------- staff: shared ---------- */
+function renderPickers(){
+  const opts=events.slice().sort((a,b)=>(ts(b)||0)-(ts(a)||0)).map(e=>`<option value="${esc(e.id)}">${esc(e.name)} · ${esc(dText(e))}</option>`).join('');
+  ['#scanEv','#admEv'].forEach(s=>{const el=$(s),v=el.value||store.get('kn_staffEv');el.innerHTML=opts;if(v&&evById(v))el.value=v});
+}
+const curEid=()=>$('#scanEv').value||$('#admEv').value;
+['#scanEv','#admEv'].forEach(s=>$(s).addEventListener('change',e=>{store.set('kn_staffEv',e.target.value);$('#scanEv').value=$('#admEv').value=e.target.value;stats=null;rows=[];refresh(true)}));
+let rT=0;function refreshSoon(){clearTimeout(rT);rT=setTimeout(()=>refresh(!$('#v-admin').hidden),1200)}
+async function refresh(withRows){
+  if(!staff||!sb)return;const eid=curEid();if(!eid)return;
+  const {data}=await sb.rpc('event_stats',{p_event:eid});
+  if(data){stats=data;renderScanLive();renderStats()}
+  if(withRows&&!$('#v-admin').hidden)loadRows(eid);
+}
+async function fetchAll(table,eid){let out=[],from=0;for(;;){const {data,error}=await sb.from(table).select('*').eq('event_id',eid).range(from,from+999);if(error||!data)break;out=out.concat(data);if(data.length<1000)break;from+=1000}return out}
+async function loadRows(eid){
+  const [c,r]=await Promise.all([fetchAll('checkins',eid),fetchAll('registrations',eid)]);
+  const seen=new Set(c.map(x=>x.sid));
+  rows=[...c.map(x=>({...x,last:Date.parse(x.last_at)||0})),...r.filter(x=>!seen.has(x.sid)).map(x=>({sid:x.sid,name:x.name,cls:x.cls,status:'none',last:Date.parse(x.created_at)||0}))];
+  $('#liveNote').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH');renderAdmin();
+}
+function renderScanLive(){const s=stats||{},e=evById(curEid());
+  $('#scanStats').innerHTML=`<div class="stat big"><b>${s.inn??'–'}${e&&e.cap?'<small style="font-size:.5em;opacity:.8"> / '+e.cap+'</small>':''}</b><span>อยู่ในงานตอนนี้</span></div><div class="stat"><b>${s.reg??'–'}</b><span>ลงทะเบียน</span></div><div class="stat in"><b>${s.ent??'–'}</b><span>เข้าแล้ว</span></div><div class="stat out"><b>${s.out??'–'}</b><span>ออกแล้ว</span></div>`}
+function renderStats(){
+  const s=stats||{},e=evById(curEid());
+  $('#sIn').textContent=s.inn??0;$('#sReg').textContent=s.reg??0;$('#sEnt').textContent=s.ent??0;$('#sOut').textContent=s.out??0;$('#sWait').textContent=s.wait??0;
+  $('#meter').hidden=!(e&&e.cap);if(e&&e.cap)$('#meterI').style.width=Math.min(100,(s.inn||0)/e.cap*100)+'%';
+  $('#capline').textContent=e&&e.cap?`ความจุ ${e.cap} คน · เหลือที่ว่าง ${Math.max(0,e.cap-(s.inn||0))} คน`:'ไม่จำกัดจำนวนคน';
+}
+
+/* ---------- staff: scan ---------- */
+document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.classList.toggle('on',x===b))});
+function verdict(cls,big,who,sub){const v=$('#verdict');v.className='verdict '+cls;v.innerHTML=`<div class="big">${esc(big)}</div>${who?`<div class="who">${esc(who)}</div>`:''}${sub?`<div class="sub">${esc(sub)}</div>`:''}`;void v.offsetWidth;v.classList.add('show')}
+function parse(txt,eid){
+  txt=String(txt||'').trim();if(!txt)return null;
+  if(txt.startsWith('CN2|')){const p=txt.split('|');return {eid:p[1],sid:normSid(p[2]),name:p[3]||'',cls:p[4]||''}}
+  if(txt.startsWith('CN1|')){const p=txt.split('|');return {eid:'kn109',sid:normSid(p[1]),name:p[2]||'',cls:p[3]||''}}
+  return {eid,sid:normSid(txt.replace(/^S/i,'')),name:'',cls:''};
+}
+async function handle(txt,forceMode){
+  if(busy)return;const eid=$('#scanEv').value;const p=parse(txt,eid);
+  if(!p||!p.sid){verdict('v-bad','อ่าน QR ไม่ได้','','ลองใหม่ให้ QR ชัดและอยู่ในกรอบ');return}
+  if(p.eid!==eid){const o=evById(p.eid);verdict('v-bad','บัตรผิดงาน',p.name,'บัตรนี้เป็นของ '+(o?o.name:'งานอื่น'));return}
+  busy=true;
+  try{
+    const {data,error}=await sb.rpc('scan',{p_event:eid,p_sid:p.sid,p_name:p.name,p_cls:p.cls,p_mode:forceMode||mode});
+    if(error)throw error;const r=data||{};
+    if(r.result==='in'){verdict('v-in','✓ เข้างาน',r.name,`ชั้น ${r.cls} · ${tfmt(r.at)} น.`);try{navigator.vibrate&&navigator.vibrate(80)}catch(x){}}
+    else if(r.result==='out'){verdict('v-out','↩ ออกงาน',r.name,`ชั้น ${r.cls} · ${tfmt(r.at)} น.`);try{navigator.vibrate&&navigator.vibrate([60,60,60])}catch(x){}}
+    else if(r.result==='already_in')verdict('v-warn','เข้างานไปแล้ว',r.name,`ชั้น ${r.cls} · เมื่อ ${tfmt(r.at)} น.`);
+    else if(r.result==='already_out')verdict('v-warn','ออกงานไปแล้ว',r.name,`ชั้น ${r.cls} · เมื่อ ${tfmt(r.at)} น.`);
+    else if(r.result==='full')verdict('v-warn','งานเต็มแล้ว',r.name,`รับได้ ${r.cap} คน รอให้มีคนออกก่อน`);
+    else if(r.result==='not_found')verdict('v-bad','ไม่พบเลขนี้','เลขประจำตัว '+p.sid,'ยังไม่ได้ลงทะเบียน ให้น้องเปิดบัตร QR แล้วสแกนจากบัตร');
+    else verdict('v-bad','ไม่พบงานนี้','','');
+    refreshSoon();
+  }catch(err){verdict('v-bad','บันทึกไม่สำเร็จ','','เช็กอินเทอร์เน็ต แล้วลองใหม่')}
+  finally{busy=false}
+}
+let stream=null,raf=0,lastCode='',lastAt=0,lastT=0;
+async function camStart(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const v=$('#vid');v.srcObject=stream;await v.play();
+    $('#camwrap').hidden=false;$('#camOn').hidden=true;$('#camOff').hidden=false;loop();
+  }catch(e){verdict('v-bad','เปิดกล้องไม่ได้','','อนุญาตให้เว็บใช้กล้อง หรือกด “ถ่ายรูปแทน”')}
+}
+function camStop(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('#camwrap').hidden=true;$('#camOn').hidden=false;$('#camOff').hidden=true}
+function loop(){
+  raf=requestAnimationFrame(loop);const now=performance.now();if(now-lastT<160||busy||!window.jsQR)return;lastT=now;
+  const v=$('#vid');if(v.readyState<2||!v.videoWidth)return;
+  const w=480,h=Math.round(v.videoHeight*w/v.videoWidth),cv=$('#cv');cv.width=w;cv.height=h;
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(v,0,0,w,h);
+  const r=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
+  if(r){let t;try{t=new TextDecoder('utf-8').decode(new Uint8Array(r.binaryData))}catch(x){t=r.data}
+    if(t===lastCode&&Date.now()-lastAt<4000)return;lastCode=t;lastAt=Date.now();handle(t)}
+}
+$('#camOn').onclick=camStart;$('#camOff').onclick=camStop;
+async function decodeFile(f){
+  try{
+    const url=URL.createObjectURL(f),img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+    const cv=$('#cv'),s=Math.min(1,1400/Math.max(img.width,img.height));cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);
+    const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,cv.width,cv.height);
+    const r=window.jsQR&&jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});
+    URL.revokeObjectURL(url);let t='';if(r){try{t=new TextDecoder('utf-8').decode(new Uint8Array(r.binaryData))}catch(x){t=r.data}}
+    await handle(t);
+  }catch(x){verdict('v-bad','อ่านรูปไม่ได้','','ลองถ่ายใหม่')}
+  $('#camIn').value='';
+}
+$('#camIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)decodeFile(f)});
+$('#manForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#manIn').value;$('#manIn').value='';handle(v);$('#manIn').focus()});
+
+/* ---------- staff: dashboard ---------- */
+function renderAdmin(){
+  renderStats();
+  const q=$('#q').value.trim().toLowerCase(),f=$('#flt').value;
+  const list=rows.filter(r=>(!f||r.status===f)&&(!q||[r.name,r.sid,r.cls].join(' ').toLowerCase().includes(q))).sort((x,y)=>(y.last||0)-(x.last||0)).slice(0,500);
+  $('#tb').innerHTML=list.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.sid)}</td><td>${esc(r.cls)}</td><td><span class="pill ${r.status==='in'?'p-in':r.status==='out'?'p-out':'p-none'}">${r.status==='in'?'อยู่ในงาน':r.status==='out'?'ออกแล้ว':'ยังไม่มา'}</span></td><td class="t">${tfmt(r.in_at)}</td><td class="t">${tfmt(r.out_at)}</td><td><button type="button" class="ghost sm" data-sid="${esc(r.sid)}" data-to="${r.status==='in'?'out':'in'}">${r.status==='in'?'ให้ออก':'ให้เข้า'}</button></td></tr>`).join('');
+  $('#empty').hidden=list.length>0;$('#empty').textContent=rows.length?'ไม่พบรายชื่อที่ค้นหา':'ยังไม่มีคนลงทะเบียนหรือสแกนในงานนี้';
+}
+$('#q').addEventListener('input',renderAdmin);$('#flt').addEventListener('change',renderAdmin);$('#reload').onclick=()=>refresh(true);
+$('#tb').addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-sid]');if(!b)return;b.disabled=true;
+  const {data}=await sb.rpc('scan',{p_event:curEid(),p_sid:b.dataset.sid,p_name:'',p_cls:'',p_mode:b.dataset.to});
+  if(!data||!['in','out'].includes(data.result))b.disabled=false;refresh(true);
+});
+$('#copyCsv').addEventListener('click',async()=>{
+  const c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=['ชื่อ,เลขประจำตัว,ห้อง,สถานะ,เวลาเข้า,เวลาออก',...rows.map(r=>[r.name,r.sid,r.cls,r.status==='in'?'อยู่ในงาน':r.status==='out'?'ออกแล้ว':'ยังไม่มา',tfmt(r.in_at),tfmt(r.out_at)].map(c).join(','))].join('\n');
+  try{await navigator.clipboard.writeText('﻿'+csv);$('#copyCsv').textContent='คัดลอกแล้ว ✓'}catch(x){$('#copyCsv').textContent='คัดลอกไม่ได้'}
+  setTimeout(()=>$('#copyCsv').textContent='คัดลอกเป็น CSV',2000);
+});
+
+/* ---------- staff: manage ---------- */
+const F={name:'#eName',tag:'#eTag',start:'#eStart',doors:'#eDoors',place:'#ePlace',price:'#ePrice',dress:'#eDress',cap:'#eCap',status:'#eStatus',line:'#eLine',rules:'#eRules',notice:'#eNotice'};
+const toLocal=iso=>{const d=new Date(iso);return isNaN(d)?'':new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+function fillForm(e){editId=e?e.id:null;for(const k in F)$(F[k]).value=e?(k==='cap'?(e.cap||''):k==='start'?(e.start?toLocal(e.start):''):(e[k]||'')):(k==='status'?'open':'');
+  $('#formTitle').textContent=e?'แก้ไขงาน: '+e.name:'สร้างงานใหม่';$('#eErr').textContent='';$('#eOk').textContent=''}
+function renderManage(){
+  $('#evrows').innerHTML=events.slice().sort((a,b)=>(ts(b)||0)-(ts(a)||0)).map(e=>`<div class="evrow"><div><b>${esc(e.name)}</b><span>${esc(dText(e))} · ${esc(stTxt[stOf(e)])}</span></div>
+    <button type="button" class="ghost" data-edit="${esc(e.id)}">แก้ไข</button><button type="button" class="ghost" data-tog="${esc(e.id)}">${e.status==='closed'?'เปิดรับ':'ปิดรับ'}</button><button type="button" class="danger" data-del="${esc(e.id)}">ลบ</button></div>`).join('');
+}
+$('#evrows').addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.edit){fillForm(evById(b.dataset.edit));$('#evForm').scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.tog){const e=evById(b.dataset.tog);b.disabled=true;await sb.from('events').update({status:e.status==='closed'?'open':'closed'}).eq('id',e.id);loadEvents()}
+  if(b.dataset.del){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='กดอีกครั้ง: ลบงานและรายชื่อทั้งหมด';setTimeout(()=>{b.dataset.sure='';b.textContent='ลบ'},4000);return}
+    b.disabled=true;await sb.from('events').delete().eq('id',b.dataset.del);if(editId===b.dataset.del)fillForm(null);loadEvents()}
+});
+$('#eReset').onclick=()=>fillForm(null);
+$('#evForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();$('#eErr').textContent='';$('#eOk').textContent='';
+  const o={};for(const k in F)o[k]=String($(F[k]).value||'').trim().slice(0,k==='line'||k==='rules'?2000:200);
+  if(!o.name){$('#eErr').textContent='กรุณาใส่ชื่องาน';return}
+  const id=editId||('ev'+Math.random().toString(36).slice(2,9));
+  const row={id,name:o.name,tag:o.tag,start_at:o.start?new Date(o.start).toISOString():null,doors:o.doors,place:o.place,price:o.price,dress:o.dress,cap:Math.max(0,parseInt(o.cap,10)||0),status:o.status,line:o.line,rules:o.rules,notice:o.notice};
+  $('#eSave').disabled=true;
+  const {error}=await sb.from('events').upsert(row);
+  $('#eSave').disabled=false;
+  if(error){$('#eErr').textContent='บันทึกไม่สำเร็จ: '+error.message;return}
+  editId=id;$('#formTitle').textContent='แก้ไขงาน: '+o.name;$('#eOk').textContent='บันทึกแล้ว ✓';loadEvents();
+});
+addEventListener('hashchange',()=>{if(location.hash==='#manage'&&!editId)fillForm(null)});
+
+/* ---------- boot ---------- */
+route();
+if(sb){
+  loadEvents();
+  sb.channel('ev').on('postgres_changes',{event:'*',schema:'public',table:'events'},()=>loadEvents()).subscribe();
+  sb.auth.getSession().then(({data})=>setStaff(!!(data&&data.session)));
+  sb.auth.onAuthStateChange((_e,s)=>{if(!!s!==staff)setStaff(!!s)});
+}
+}
+</script>
+</body>
+</html>
